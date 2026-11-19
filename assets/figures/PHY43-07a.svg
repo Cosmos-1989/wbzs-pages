@@ -319,7 +319,7 @@ z
    </g>
    <g id="text_6">
     <!-- $x=0$ -->
-    <g style="fill: #8b9eab" transform="translate(138.286976 177.259099)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(138.286976 177.259099)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Italic-78" d="M 1555 2272 
 L 1632 1907 
@@ -415,7 +415,7 @@ z
    </g>
    <g id="text_7">
     <!-- $x$ -->
-    <g style="fill: #8b9eab" transform="translate(485.722889 98.358304)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(485.722889 98.358304)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Italic-78" transform="translate(0 0.90625)"/>
     </g>
    </g>
@@ -563,7 +563,7 @@ L 182.074852 215.239508
    </g>
    <g id="text_16">
     <!-- $d_2$ -->
-    <g style="fill: #8b9eab" transform="translate(164.606194 203.511867)scale(0.110461 -0.110461)">
+    <g style="fill: #4a6274" transform="translate(164.606194 203.511867)scale(0.110461 -0.110461)">
      <defs>
       <path id="STIXGeneral-Italic-64" d="M 3334 4371 
 L 3373 4333 
@@ -627,20 +627,20 @@ L 236.0262 215.239508
    </g>
    <g id="text_17">
     <!-- $d_1$ -->
-    <g style="fill: #8b9eab" transform="translate(209.830119 203.511867)scale(0.110461 -0.110461)">
+    <g style="fill: #4a6274" transform="translate(209.830119 203.511867)scale(0.110461 -0.110461)">
      <use xlink:href="#STIXGeneral-Italic-64" transform="translate(0 0.703125)"/>
      <use xlink:href="#STIXGeneral-Regular-31" transform="translate(49.999985 -12.525)scale(0.7)"/>
     </g>
    </g>
    <g id="text_18">
     <!-- $0$ -->
-    <g style="fill: #8b9eab" transform="translate(148.32868 360.03433)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(148.32868 360.03433)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-30" transform="translate(0 0.40625)"/>
     </g>
    </g>
    <g id="text_19">
     <!-- $Na$ -->
-    <g style="fill: #8b9eab" transform="translate(415.652227 360.03433)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(415.652227 360.03433)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Italic-4e" d="M 4653 4179 
 L 4653 4077 

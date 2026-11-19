@@ -461,7 +461,7 @@ z
    </g>
    <g id="text_16">
     <!-- $0$ -->
-    <g style="fill: #82949f" transform="translate(241.777395 236.994764) scale(0.21 -0.21)">
+    <g style="fill: #4a6274" transform="translate(241.777395 236.994764) scale(0.21 -0.21)">
      <defs>
       <path id="STIXGeneral-Regular-13" d="M 3046 2112 
 Q 3046 1683 2963 1302 
@@ -495,13 +495,13 @@ z
    </g>
    <g id="text_17">
     <!-- $0$ -->
-    <g style="fill: #82949f" transform="translate(316.700219 236.994764) scale(0.21 -0.21)">
+    <g style="fill: #4a6274" transform="translate(316.700219 236.994764) scale(0.21 -0.21)">
      <use xlink:href="#STIXGeneral-Regular-13" transform="translate(0 0.40625)"/>
     </g>
    </g>
    <g id="text_18">
     <!-- $\Delta^3P$ -->
-    <g style="fill: #82949f" transform="translate(12.96 238.2402) scale(0.202982 -0.202982)">
+    <g style="fill: #4a6274" transform="translate(12.96 238.2402) scale(0.202982 -0.202982)">
      <use xlink:href="#STIXGeneral-Regular-254" transform="translate(0 0.384375)"/>
      <use xlink:href="#STIXGeneral-Regular-16" transform="translate(73.774936 41.684375) scale(0.7)"/>
      <use xlink:href="#STIXGeneral-Italic-33" transform="translate(113.274904 0.384375)"/>

@@ -217,7 +217,7 @@ z
    </g>
    <g id="text_3">
     <!-- $A_0$ -->
-    <g style="fill: #82929b" transform="translate(47.797421 62.727744)scale(0.13 -0.13)">
+    <g style="fill: #4a6274" transform="translate(47.797421 62.727744)scale(0.13 -0.13)">
      <defs>
       <path id="STIXGeneral-Regular-30" d="M 3046 2112 
 Q 3046 1683 2963 1302 
@@ -252,7 +252,7 @@ z
    </g>
    <g id="text_4">
     <!-- $B_0$ -->
-    <g style="fill: #82929b" transform="translate(45.806711 245.873044)scale(0.13 -0.13)">
+    <g style="fill: #4a6274" transform="translate(45.806711 245.873044)scale(0.13 -0.13)">
      <use xlink:href="#STIXGeneral-Italic-42" transform="translate(0 0.703125)"/>
      <use xlink:href="#STIXGeneral-Regular-30" transform="translate(61.099991 -12.525)scale(0.7)"/>
     </g>

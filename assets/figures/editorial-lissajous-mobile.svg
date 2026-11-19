@@ -55,7 +55,7 @@ L 0 3.5
      </g>
      <g id="text_1">
       <!-- −1 -->
-      <g style="fill: #627885" transform="translate(98.06732 261.10658) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(98.06732 261.10658) scale(0.199373 -0.199373)">
        <defs>
         <path id="STIXGeneral-Regular-425" d="M 3974 1408 
 L 410 1408 
@@ -101,7 +101,7 @@ L 192.382698 32.897253
      </g>
      <g id="text_2">
       <!-- 0 -->
-      <g style="fill: #627885" transform="translate(187.398384 261.10658) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(187.398384 261.10658) scale(0.199373 -0.199373)">
        <defs>
         <path id="STIXGeneral-Regular-13" d="M 3046 2112 
 Q 3046 1683 2963 1302 
@@ -147,7 +147,7 @@ L 274.885253 32.897253
      </g>
      <g id="text_3">
       <!-- 1 -->
-      <g style="fill: #627885" transform="translate(269.900939 261.10658) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(269.900939 261.10658) scale(0.199373 -0.199373)">
        <use xlink:href="#STIXGeneral-Regular-14"/>
       </g>
      </g>
@@ -265,7 +265,7 @@ L -3.5 0
      </g>
      <g id="text_5">
       <!-- −1.0 -->
-      <g style="fill: #627885" transform="translate(43.675919 226.004471) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(43.675919 226.004471) scale(0.199373 -0.199373)">
        <defs>
         <path id="STIXGeneral-Regular-11" d="M 1158 275 
 Q 1158 134 1052 32 
@@ -299,7 +299,7 @@ L 345.012424 177.276724
      </g>
      <g id="text_6">
       <!-- −0.5 -->
-      <g style="fill: #627885" transform="translate(43.675919 184.753194) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(43.675919 184.753194) scale(0.199373 -0.199373)">
        <defs>
         <path id="STIXGeneral-Regular-18" d="M 2803 4358 
 L 2573 3814 
@@ -351,7 +351,7 @@ L 345.012424 136.025447
      </g>
      <g id="text_7">
       <!-- 0.0 -->
-      <g style="fill: #627885" transform="translate(57.332938 143.501917) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(57.332938 143.501917) scale(0.199373 -0.199373)">
        <use xlink:href="#STIXGeneral-Regular-13"/>
        <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(75 0)"/>
@@ -371,7 +371,7 @@ L 345.012424 94.774169
      </g>
      <g id="text_8">
       <!-- 0.5 -->
-      <g style="fill: #627885" transform="translate(57.332938 102.250639) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(57.332938 102.250639) scale(0.199373 -0.199373)">
        <use xlink:href="#STIXGeneral-Regular-13"/>
        <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-18" transform="translate(75 0)"/>
@@ -391,7 +391,7 @@ L 345.012424 53.522892
      </g>
      <g id="text_9">
       <!-- 1.0 -->
-      <g style="fill: #627885" transform="translate(57.332938 60.999362) scale(0.199373 -0.199373)">
+      <g style="fill: #4a6274" transform="translate(57.332938 60.999362) scale(0.199373 -0.199373)">
        <use xlink:href="#STIXGeneral-Regular-14"/>
        <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(75 0)"/>

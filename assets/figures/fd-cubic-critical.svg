@@ -141,7 +141,7 @@ L 159.95976 20.651441
    </g>
    <g id="text_1">
     <!-- $x$ -->
-    <g style="fill: #8195a3" transform="translate(296.75952 157.883366)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(296.75952 157.883366)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Italic-78" d="M 1555 2272 
 L 1632 1907 
@@ -196,7 +196,7 @@ z
    </g>
    <g id="text_2">
     <!-- $y$ -->
-    <g style="fill: #8195a3" transform="translate(140.591779 21.155625)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(140.591779 21.155625)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Italic-79" d="M 1555 1190 
 L 1690 486 
@@ -450,13 +450,13 @@ L 455.15976 20.651441
    </g>
    <g id="text_4">
     <!-- $x$ -->
-    <g style="fill: #8195a3" transform="translate(591.95952 157.883366)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(591.95952 157.883366)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Italic-78" transform="translate(0 0.90625)"/>
     </g>
    </g>
    <g id="text_5">
     <!-- $y$ -->
-    <g style="fill: #8195a3" transform="translate(435.791779 21.155625)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(435.791779 21.155625)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Italic-79" transform="translate(0 0.90625)"/>
     </g>
    </g>

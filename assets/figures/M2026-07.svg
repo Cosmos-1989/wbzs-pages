@@ -809,7 +809,7 @@ L 348.429492 335.79952
    </g>
    <g id="text_17">
     <!-- $n=2m$ -->
-    <g style="fill: #91a3b2" transform="translate(112.961462 193.683715)rotate(-59)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(112.961462 193.683715)rotate(-59)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-3d" d="M 4077 2048 
 L 307 2048 
@@ -833,7 +833,7 @@ z
    </g>
    <g id="text_18">
     <!-- $n=m$ -->
-    <g style="fill: #91a3b2" transform="translate(265.695465 144.107521)rotate(-45)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(265.695465 144.107521)rotate(-45)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Italic-6e" transform="translate(0 0.90625)"/>
      <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(64.439981 0.90625)"/>
      <use xlink:href="#STIXGeneral-Italic-6d" transform="translate(147.379962 0.90625)"/>

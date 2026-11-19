@@ -89,7 +89,7 @@ L 305.35365 147.19606
    </g>
    <g id="text_1">
     <!-- $x$ -->
-    <g style="fill: #8195a3" transform="translate(303.89976 161.89606)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(303.89976 161.89606)scale(0.124055 -0.124055)">
      <defs>
       <path id="STIXGeneral-Italic-78" d="M 1555 2272 
 L 1632 1907 
@@ -153,7 +153,7 @@ L 165.22988 23.986189
    </g>
    <g id="text_2">
     <!-- $y$ -->
-    <g style="fill: #8195a3" transform="translate(147.92988 21.4326)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(147.92988 21.4326)scale(0.124055 -0.124055)">
      <defs>
       <path id="STIXGeneral-Italic-79" d="M 1555 1190 
 L 1690 486 
@@ -462,7 +462,7 @@ z
    </g>
    <g id="text_5">
     <!-- $t$ -->
-    <g style="fill: #8195a3" transform="translate(270.850386 162.89606)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(270.850386 162.89606)scale(0.124055 -0.124055)">
      <use xlink:href="#STIXGeneral-Italic-74" transform="translate(0 0.40625)"/>
     </g>
    </g>
@@ -592,7 +592,7 @@ L 611.41341 147.19606
    </g>
    <g id="text_8">
     <!-- $x$ -->
-    <g style="fill: #8195a3" transform="translate(609.95952 161.89606)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(609.95952 161.89606)scale(0.124055 -0.124055)">
      <use xlink:href="#STIXGeneral-Italic-78" transform="translate(0 0.90625)"/>
     </g>
    </g>
@@ -607,7 +607,7 @@ L 471.28964 23.986189
    </g>
    <g id="text_9">
     <!-- $y$ -->
-    <g style="fill: #8195a3" transform="translate(453.98964 21.4326)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(453.98964 21.4326)scale(0.124055 -0.124055)">
      <use xlink:href="#STIXGeneral-Italic-79" transform="translate(0 0.90625)"/>
     </g>
    </g>
@@ -653,7 +653,7 @@ z
    </g>
    <g id="text_12">
     <!-- $t$ -->
-    <g style="fill: #8195a3" transform="translate(576.910146 162.89606)scale(0.124055 -0.124055)">
+    <g style="fill: #4a6274" transform="translate(576.910146 162.89606)scale(0.124055 -0.124055)">
      <use xlink:href="#STIXGeneral-Italic-74" transform="translate(0 0.40625)"/>
     </g>
    </g>

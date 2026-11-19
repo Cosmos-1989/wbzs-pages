@@ -256,7 +256,7 @@ z
    </g>
    <g id="text_3">
     <!-- $\mathbf{n}_{\rm in}$ -->
-    <g style="fill: #82949f" transform="translate(37.372441 182.023285)scale(0.13 -0.13)">
+    <g style="fill: #4a6274" transform="translate(37.372441 182.023285)scale(0.13 -0.13)">
      <defs>
       <path id="STIXGeneral-Bold-6e" d="M 3450 0 
 L 1952 0 
@@ -299,7 +299,7 @@ z
    </g>
    <g id="text_4">
     <!-- $\mathbf{n}_{\rm out}$ -->
-    <g style="fill: #82949f" transform="translate(177.942174 88.13096)scale(0.13 -0.13)">
+    <g style="fill: #4a6274" transform="translate(177.942174 88.13096)scale(0.13 -0.13)">
      <use xlink:href="#STIXGeneral-Bold-6e" transform="translate(0 0.703125)"/>
      <use xlink:href="#STIXGeneral-Regular-6f" transform="translate(57.143272 -12.525)scale(0.7)"/>
      <use xlink:href="#STIXGeneral-Regular-75" transform="translate(92.143261 -12.525)scale(0.7)"/>

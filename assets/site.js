@@ -4,7 +4,21 @@ const root = document.body.dataset.root;
 const $ = (s, e=document) => e.querySelector(s);
 const $$ = (s, e=document) => [...e.querySelectorAll(s)];
 const menu = $('.mobile-menu');
-menu?.addEventListener('click', () => {const open=document.body.classList.toggle('nav-open');menu.setAttribute('aria-expanded', String(open));menu.setAttribute('aria-label',open?'收起导航':'展开导航');});
+const primaryNav = $('.primary-nav');
+function setMenu(open) {
+  document.body.classList.toggle('nav-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+primaryNav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+document.addEventListener('click', event => { if (!event.target.closest('.site-header')) setMenu(false); });
+const menuViewport = matchMedia('(max-width: 760px)');
+menuViewport.addEventListener('change', () => setMenu(false));
+$('.search-trigger kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+$('.mobile-toc nav')?.addEventListener('click', event => {
+  if (event.target.closest('a')) event.currentTarget.closest('details').open = false;
+});
 let completed=[];
 try {const data=JSON.parse(localStorage.getItem('wbzs-studied')||'[]');if(Array.isArray(data))completed=data.filter(x=>typeof x==='string');} catch {}
 function refreshStudy(){
@@ -27,9 +41,11 @@ if(form){
     const body=$('.problem-table tbody');let count=0;
     sorted.forEach(row=>{const d=row.dataset;const match=(!q||q.split(/\s+/).every(t=>d.query.includes(t)))&&(!topic||d.topics.split('|').includes(topic))&&(!value.subject||value.subject===d.subject)&&(!value.origin||value.origin===d.origin)&&(!value.difficulty||value.difficulty===d.difficulty);row.hidden=!match;if(match)count++;body.append(row);});
     $('#problem-count').textContent=`共 ${count} 道题目`;
+    $('#problem-order').textContent=form.elements.sort.selectedOptions[0].textContent;
+    $('#topic-selection').textContent=topic||'全部主题';
     $('#problem-empty').hidden=count!==0;
     $$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
-    const state=new URLSearchParams();for(const k of fields)if(value[k]&&(k!=='sort'||value[k]!=='asc'))state.set(k,value[k]);if(topic)state.set('topic',topic);history.replaceState(null,'',location.pathname+(state.size?'?'+state:''));
+    const state=new URLSearchParams();for(const k of fields)if(value[k]&&(k!=='sort'||value[k]!=='asc'))state.set(k,value[k]);if(topic)state.set('topic',topic);history.replaceState(null,'',location.pathname+(state.size?'?'+state:'')+location.hash);
   }
   form.addEventListener('submit',e=>{e.preventDefault();filter();});form.addEventListener('input',filter);form.addEventListener('change',filter);
   $$('[data-topic]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.topic;filter();}));
@@ -43,11 +59,24 @@ function search(records,query){const terms=query.toLocaleLowerCase().trim().spli
 function resultElement(r){const a=document.createElement('a');a.className='search-result';a.href=root+r.id+'/';const type=document.createElement('span');type.textContent=r.category+' · '+r.id;const h=document.createElement('h2');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.summary;a.append(type,h,p);return a;}
 function message(target,text){const p=document.createElement('p');p.className='muted';p.textContent=text;target.replaceChildren(p);}
 const dialog=$('#search-dialog');const quick=$('#global-query');let quickSeq=0;
-function openSearch(){dialog.showModal();quick.focus();}
+function openSearch(){setMenu(false);dialog.showModal();quick.focus();}
 $('.search-trigger')?.addEventListener('click',openSearch);
 $('.close-dialog')?.addEventListener('click',()=>dialog.close());
 dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dialog.open?dialog.close():openSearch();}if(e.key==='Escape'){if(dialog.open){e.preventDefault();dialog.close();}document.body.classList.remove('nav-open');menu?.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    dialog.open ? dialog.close() : openSearch();
+  } else if (e.key === 'Escape') {
+    if (dialog.open) {
+      e.preventDefault();
+      dialog.close();
+    } else if (menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  }
+});
 quick?.addEventListener('input',async()=>{const seq=++quickSeq;const target=$('#quick-results');const q=quick.value.trim();if(!q){message(target,'输入标题、编号或关键词。');return;}message(target,'正在搜索…');try{const records=await getIndex();if(seq!==quickSeq)return;const found=search(records,q);target.replaceChildren(...found.slice(0,8).map(resultElement));if(!found.length)message(target,'没有找到匹配内容。试试题目编号或更短的关键词。');if(found.length>8){const a=document.createElement('a');a.className='search-result';a.href=root+'search/?q='+encodeURIComponent(q);a.textContent=`查看全部 ${found.length} 条结果 →`;target.append(a);}}catch{if(seq===quickSeq)message(target,'搜索索引暂时无法载入，请稍后重试或前往知识目录。');}});
 quick?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();$('#quick-results a')?.focus();}if(e.key==='Enter'){e.preventDefault();location.href=root+'search/?q='+encodeURIComponent(quick.value);}});
 const pageQuery=$('#page-query');

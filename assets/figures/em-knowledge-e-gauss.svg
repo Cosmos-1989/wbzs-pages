@@ -142,7 +142,7 @@ L 115.498267 143.63976
    </g>
    <g id="text_7">
     <!-- $n_-$ -->
-    <g style="fill: #82949f" transform="translate(76.686889 141.03976)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(76.686889 141.03976)scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Italic-6e" d="M 2944 749 
 L 3034 666 
@@ -203,7 +203,7 @@ L 294.639864 148.43976
    </g>
    <g id="text_8">
     <!-- $n_+$ -->
-    <g style="fill: #82949f" transform="translate(308.451242 141.03976)scale(0.12 -0.12)">
+    <g style="fill: #4a6274" transform="translate(308.451242 141.03976)scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Italic-6e" transform="translate(0 0.90625)"/>
      <use xlink:href="#STIXGeneral-Regular-2b" transform="translate(60.107982 -12.321875)scale(0.7)"/>
     </g>
