@@ -29,15 +29,68 @@ $('.mobile-toc nav')?.addEventListener('click', event => {
 let completed=[];
 try {const data=JSON.parse(localStorage.getItem('wbzs-studied')||'[]');if(Array.isArray(data))completed=data.filter(x=>typeof x==='string');} catch {}
 function refreshStudy(){
+  refreshDaily();
+  const log=$('.study-log');
+  log.classList.toggle('has-work',completed.length>0);
+  log.title=completed.length?'已研习 '+completed.length+' 道题':'已研习的题目';
   $$('[data-status]').forEach(el=>{const done=completed.includes(el.dataset.status);el.textContent=done?'✓':'○';el.classList.toggle('done',done);el.setAttribute('aria-label',done?'已研习':'尚未标记');});
   $$('.study-toggle').forEach(b=>{const done=completed.includes(b.dataset.problem);b.setAttribute('aria-pressed',String(done));b.innerHTML=done?'✓ 已研习 · 点击撤销':'✓ 标记为已研习';});
 }
 refreshStudy();
 $$('.study-toggle').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.problem;const next=completed.includes(id)?completed.filter(x=>x!==id):[...completed,id];try{localStorage.setItem('wbzs-studied',JSON.stringify(next));completed=next;refreshStudy();}catch{$('.study-actions p').textContent='浏览器存储不可用，未能保存。';}}));
 window.addEventListener('storage',e=>{if(e.key==='wbzs-studied'){try{const data=JSON.parse(e.newValue||'[]');completed=Array.isArray(data)?data.filter(x=>typeof x==='string'):[];refreshStudy();}catch{}}});
+// The browser determines the Beijing calendar day. Do not stamp builds with a date.
+window.addEventListener('pageshow',event=>{
+  if(event.persisted) {
+    try{const list=JSON.parse(localStorage.getItem('wbzs-studied')||'[]'); if(Array.isArray(list))completed=list;}catch{}
+    refreshStudy();
+    $('#study-filter:checked')?.dispatchEvent(new Event('change'));
+  }
+});
+const daily = $('.daily');
+function todayInBeijing() { return Math.floor((Date.now()+8*3600_000)/86400_000); }
+if (daily) {
+  const cards=$$('.pose',daily), stamp=$('#daily-date'), head=$('#daily-title');
+  const start=$('.start-problem'), change=$('.another');
+  const anchor=Date.UTC(2026,11,24)/86400_000;
+  let day, chosen, current;
+  function select(i) {
+    current=i;
+    cards.forEach((card,index)=>card.hidden=index!==i);
+    const card=cards[i];
+    head.textContent=chosen===i?'每日一题':'换题练习';
+    start.setAttribute("href",card.getAttribute("href"));
+    start.dataset.pid=card.dataset.pid;
+    change.title=chosen===i?'换一题练习':'换一题练习，或回到今日题目';
+    $('.back-today').hidden=chosen===i;
+    refreshDaily();
+  }
+  function updateDay() {
+    const next=todayInBeijing();
+    if(next===day)return;
+    day=next;
+    const date=new Date(day*86400_000);
+    stamp.dateTime=date.toISOString().slice(0,10);
+    stamp.textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(date).replace('日星','日　星');
+    chosen=((day-anchor)%cards.length+cards.length)%cards.length;
+    select(chosen);
+  }
+  change.addEventListener('click',()=>select((current+1)%cards.length));
+  $('.back-today').addEventListener('click',()=>{select(chosen);change.focus()});
+  updateDay();
+  window.addEventListener('pageshow',updateDay);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDay()});
+  setInterval(updateDay,60_000);
+}
+function refreshDaily(){
+  const start=$('.start-problem');
+  if(start) $('span',start).textContent=completed.includes(start.dataset.pid)?'再做一遍':'开始解题';
+}
 const form=$('#problem-filters')
 if(form){
   const params=new URLSearchParams(location.search)
+  const study=$('#study-filter');
+  study.checked=params.get('studied')==='1';
   const rows=$$('#problem-catalog tbody tr')
   const topics=$$('[data-topic]')
   const fields=['q','subject','course','origin','collection','difficulty','sort']
@@ -68,25 +121,29 @@ if(form){
     let visible=0
     for(const row of [...rows].sort(compare[vals.sort])){
       const r=row.dataset
-      row.hidden=!terms.every(t=>r.query.includes(t))||(topic!==''&&!r.topics.split('|').includes(topic))||
+      row.hidden=(study.checked&&!completed.includes(row.id))||!terms.every(t=>r.query.includes(t))||(topic!==''&&!r.topics.split('|').includes(topic))||
         ['subject','origin','course','collection','difficulty'].some(k=>vals[k]!==''&&r[k]!==vals[k])
       if(!row.hidden)visible++
       out.append(row)
     }
     target.append(out)
     $('#problem-count').textContent='共 '+visible+' 道题目'
+    $('#problem-empty').textContent=study.checked&&!completed.length?'还没有研习记录。做完一道题后，选择“标记为已研习”，就能在这里找到它。':'没有符合这些条件的题目。请放宽筛选条件。'
     $('#problem-empty').hidden=visible!==0
     $('#topic-selection').textContent=topic||'全部主题'
     $('#problem-order').textContent=inputs.namedItem('sort').selectedOptions[0].textContent
     $('#filter-summary').textContent=['subject','course','origin','collection','difficulty']
       .filter(k=>vals[k]).map(k=>(k==='difficulty'?'难度 ':'')+inputs.namedItem(k).selectedOptions[0].textContent).join(' · ')
-    $('#reset-filters').disabled=!topic&&fields.every(k=>k==='sort'?vals[k]==='course':!vals[k])
+    $('#reset-filters').disabled=!study.checked&&!topic&&fields.every(k=>k==='sort'?vals[k]==='course':!vals[k])
     topics.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)))
     const state=new URLSearchParams()
     for(const k of fields)if(vals[k]&&(k!=='sort'||vals[k]!=='course'))state.set(k,vals[k])
     if(topic)state.set('topic',topic)
+    if(study.checked)state.set('studied','1')
     history.replaceState(null,'',location.pathname+(state.size?'?'+state:'')+location.hash)
   }
+  study.addEventListener('change',filter)
+  window.addEventListener('storage',e=>{if(e.key==='wbzs-studied')filter()})
   form.addEventListener('submit',e=>{e.preventDefault();filter()})
   form.addEventListener('input',e=>{
     if(e.target.name==='collection'&&e.target.value)inputs.namedItem('sort').value='book'
@@ -94,7 +151,7 @@ if(form){
   })
   form.addEventListener('change',filter)
   topics.forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.topic;filter();$('.topic-picker').open=false}))
-  $('#reset-filters').addEventListener('click',()=>{form.reset();topic='';filter()})
+  $('#reset-filters').addEventListener('click',()=>{form.reset();study.checked=false;topic='';filter()})
   filter()
 }
 const kb=$('#note-filter')
@@ -436,6 +493,35 @@ if(switches.length){
 const solution=$('details.solution')
 let jumpToStep=()=>{}
 if(solution){
+  if(new URLSearchParams(location.search).get('daily')==='1'){
+    solution.open=false;
+    // Some summaries and section headings give away the central idea.
+    document.body.classList.add('practice','practising');
+    // These worked diagrams are optional clues, not part of the givens.
+    if(['P0027','P0048','P0072','P0085','P0086','P0114','P0118','P0121'].includes(document.body.dataset.page)){
+      for(const drawing of $$('#statement figure.problem-figure')){
+        const clue=document.createElement('details');
+        clue.className='practice-figure';
+        clue.append(node('summary','辅助图（含解题线索）'));
+        drawing.before(clue);
+        clue.append(drawing);
+      }
+    }
+    const hint=$('#hint');
+    if(hint){
+      const fold=document.createElement('details');
+      fold.className='practice-hint';
+      fold.append(node('summary','查看提示'));
+      hint.before(fold);
+      fold.append(hint);
+    }
+    function revealNotes(){
+      document.body.classList.remove('practising');
+    }
+    solution.addEventListener('toggle',()=>{if(solution.open)revealNotes()});
+    if(location.hash==='#method')revealNotes();
+    window.addEventListener('hashchange',()=>{if(location.hash==='#method')revealNotes()});
+  }
   const parent=$('.solution-body',solution),toggles=$$('[data-study-mode]')
   const stream=[...parent.children]
   let groups=[],step=0,on=false

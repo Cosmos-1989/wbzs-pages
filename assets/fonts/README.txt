@@ -18,3 +18,9 @@ The upstream TTF is an authoring input, not a publication asset.
 
 System Songti SC / STSong / SimSun are only referenced as locally installed
 fonts. Proprietary system font files are not bundled or redistributed.
+
+WuzhiDisplay-Black.woff2
+Subset of Noto Sans SC, fixed weight 900, for headings and navigation only.
+Regenerate with scripts/subset_display.py and NotoSansSC[wght].ttf.
+Source: https://github.com/google/fonts/tree/main/ofl/notosanssc
+Copyright and license: OFL-NotoSansSC.txt.
