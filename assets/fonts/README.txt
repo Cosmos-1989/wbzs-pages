@@ -9,7 +9,7 @@ Source: https://github.com/matplotlib/matplotlib/tree/main/lib/matplotlib/mpl-da
 WuzhiSongSC-Regular.woff2 / WuzhiSongSC-Bold.woff2
 Derived from Noto Serif SC, fixed weights 400 and 700. Subset to GB2312,
 current site characters and available punctuation; renamed Wuzhi Song SC.
-Each contains 7553 encoded characters. These fonts are the local web
+Each contains 7563 encoded characters. These fonts are the local web
 fallback for devices without a Chinese Song typeface; no CDN is used.
 Source: https://github.com/google/fonts/tree/main/ofl/notoserifsc
 License and copyright notice: OFL-NotoSerifSC.txt.

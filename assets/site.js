@@ -99,7 +99,7 @@ if(form){
 }
 const kb=$('#note-filter')
 if(kb){
-  const rows=$$('.field-row'),folds=$$('.chapter-fold')
+  const rows=$$('.field-row'),parts=$$('.book-part'),folds=$$('.book-part,.chapter-fold')
   let previous=null
   const query=()=>{
     const keywords=kb.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -116,15 +116,50 @@ if(kb){
       }
       row.hidden=!row.querySelector('.chapter-fold:not([hidden])')
     }
+    for(const group of parts){
+      group.hidden=!group.querySelector('.field-row:not([hidden])')
+      if(keywords.length)group.open=!group.hidden
+    }
     $$('.directory-subject').forEach(h=>h.hidden=!h.querySelector('.field-row:not([hidden])'))
     if(!keywords.length&&previous){folds.forEach((ch,i)=>ch.open=previous[i]);previous=null}
-    $('#note-count').textContent=keywords.length?(n?'找到 '+n+' 篇笔记':'没有找到匹配的笔记，请换一个词。'):''
+    $('#note-count').textContent=keywords.length?(n?'找到 '+n+' 节':'没有匹配的章节。'):''
   }
   kb.addEventListener('input',query)
   if(kb.value)query()
 }
 const newsFilters=$$('[data-category]');
-newsFilters.forEach(b=>b.addEventListener('click',()=>{newsFilters.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));let count=0;$$('[data-news-category]').forEach(n=>{n.hidden=!!b.dataset.category&&n.dataset.newsCategory!==b.dataset.category;if(!n.hidden)count++;});$('#news-empty').hidden=count>0;}));
+if(newsFilters.length){
+  const box=$('#news-search'), rows=$$('[data-news-category]')
+  let group=''
+  function listNews(update){
+    const words=box.value.trim().toLowerCase().split(/\s+/)
+    for(const b of newsFilters)b.setAttribute('aria-pressed',String(b.dataset.category===group))
+    let n=0
+    for(const entry of rows){
+      entry.hidden=Boolean(group && group!==entry.dataset.newsCategory)||!words.every(w=>entry.dataset.query.includes(w))
+      if(!entry.hidden)n++
+    }
+    $('#news-empty').hidden=n!==0
+    $('#news-count').textContent='共 '+n+' 条消息'
+    if(update){
+      const url=new URL(location.href)
+      for(const [k,v]of Object.entries({category:group,q:box.value.trim()})){
+        if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)
+      }
+      history.replaceState(null,'',url)
+    }
+  }
+  function readNews(){
+    const params=new URLSearchParams(location.search)
+    group=newsFilters.find(b=>b.dataset.category===params.get('category'))?.dataset.category||''
+    box.value=params.get('q')||''
+    listNews(false)
+  }
+  newsFilters.forEach(b=>b.addEventListener('click',()=>{group=b.dataset.category;listNews(true)}))
+  box.addEventListener('input',()=>listNews(true))
+  window.addEventListener('popstate',readNews);readNews()
+}
+
 let indexPromise;
 function getIndex(){return indexPromise||(indexPromise=fetch(root+'assets/search-index.json').then(r=>{if(!r.ok)throw new Error('index');return r.json();}).catch(e=>{indexPromise=null;throw e;}));}
 function search(records,query){
@@ -142,7 +177,7 @@ function search(records,query){
     return {r,score}
   }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.r.id.localeCompare(b.r.id)).map(x=>x.r)
 }
-function resultElement(r){const a=document.createElement('a');a.className='search-result';a.href=root+r.id+'/';const type=document.createElement('span');type.textContent=r.category+' · '+r.id;const h=document.createElement('h2');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.summary;a.append(type,h,p);return a;}
+function resultElement(r){const a=document.createElement('a');a.className='search-result';a.href=root+r.id+'/';const type=document.createElement('span');type.textContent=[r.category,r.category==='题目'?r.id:r.field].filter(Boolean).join(' · ');const h=document.createElement('h2');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.summary;a.append(type,h,p);return a;}
 function message(target,text){const p=document.createElement('p');p.className='muted';p.textContent=text;target.replaceChildren(p);}
 const dialog=$('#search-dialog');const quick=$('#global-query');let quickSeq=0;
 function openSearch(){setMenu(false);dialog.showModal();quick.focus();}
@@ -228,7 +263,8 @@ if(toggle){
     trace.replaceChildren(nav)
     if(here){
       const h=node('a',note.title+' ↗','trace-link');h.href=root+here+'/'
-      trace.append(h,node('p',note.summary),node('p',note.note,'trace-observation'))
+      trace.append(h,node('p',note.summary))
+      if(note.note!==note.summary)trace.append(node('p',note.note,'trace-observation'))
     }
     const list=here?note.requires:initial
     if(!list.length)trace.append(node('p','已到这条路径的起点。','trace-end'))
@@ -448,6 +484,7 @@ function revealHash(){
   let target
   try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{return}
   if(!target)return
+  if(target.matches('a.unit-link')){location.replace(target.href);return}
   jumpToStep(target)
   let n=target
   while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}
