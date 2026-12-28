@@ -86,6 +86,26 @@ function refreshDaily(){
   const start=$('.start-problem');
   if(start) $('span',start).textContent=completed.includes(start.dataset.pid)?'再做一遍':'开始解题';
 }
+// Normalise the edition and the original question number, never the text of a title.
+function ordinalNumber(text){
+  const digits='零一二三四五六七八九'
+  if(text.length===1&&text!=='十')return digits.indexOf(text)
+  const [tens,ones]=text.split('十')
+  return (tens?digits.indexOf(tens):1)*10+(ones?digits.indexOf(ones):0)
+}
+function queryTerms(value){
+  return value.toLowerCase().replace(/[０-９ａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
+    .replace(/[－–—]/g,'-')
+    .replace(/第\s*([一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])\s*([届题])/g,
+      (_,n,unit)=>'第'+ordinalNumber(n)+unit)
+    .replace(/第\s*(\d+)\s*届/g,' 第$1届 ')
+    .replace(/第\s*(\d+(?:\s*-\s*\d+|\s*[abc]\s*\d*)?)\s*题/g,
+      (_,label)=>' 第'+label.replace(/\s/g,'')+'题 ')
+    .replace(/((?:19|20)\d{2})\s*年?\s*(?=全国(?:中学生|高中生?)?物理竞赛|cpho|预赛|复赛|决赛)/g,' $1年 ')
+    .replace(/全国(?:中学生|高中生?)?物理竞赛|cpho/g,' 全国中学生物理竞赛 ')
+    .replace(/(预赛(?:另卷)?|(?:复赛|决赛)(?:实验|理论)?)卷?/g,' $1 ')
+    .split(/\s+/).filter(Boolean)
+}
 const form=$('#problem-filters')
 if(form){
   const params=new URLSearchParams(location.search)
@@ -112,21 +132,55 @@ if(form){
     id:(a,b)=>a.id.localeCompare(b.id),
     asc:(a,b)=>a.dataset.difficulty-b.dataset.difficulty||a.id.localeCompare(b.id),
     desc:(a,b)=>b.dataset.difficulty-a.dataset.difficulty||a.id.localeCompare(b.id),
-    book:(a,b)=>a.dataset.collection.localeCompare(b.dataset.collection)||a.dataset.index-b.dataset.index
+    book:(a,b)=>(a.dataset.volume||99999)-(b.dataset.volume||99999)||
+      a.dataset.collection.localeCompare(b.dataset.collection)||a.dataset.index-b.dataset.index
   }
+  const picker=$('.topic-picker'),findTopic=$('#topic-query')
+  const info=rows.map(row=>({row,r:row.dataset,tags:row.dataset.topics.split('|')}))
+  const choices=topics.map(button=>({button,key:button.dataset.topic}))
+  const tally=new Map()
+  let order='course'
+  function showTopics(){
+    const query=findTopic.value.trim().toLowerCase()
+    let matches=0
+    for(const {button,key} of choices){
+      const n=tally.get(key)
+      const show=!key||key===topic||Boolean(n&&key.toLowerCase().includes(query))
+      if(button.hidden===show)button.hidden=!show
+      if(!show)continue
+      button.setAttribute('aria-pressed',String(key===topic))
+      if(key){
+        if(n&&key.toLowerCase().includes(query))matches++
+        const label=key+' · '+(n||0)
+        if(button.textContent!==label)button.textContent=label
+      }
+    }
+    $('#topic-count').textContent=matches?matches+' 个考点':'未找到相符的考点'
+  }
+  findTopic.addEventListener('input',showTopics)
+  picker.addEventListener('toggle',()=>{if(picker.open)showTopics()})
   function filter(){
     const vals=Object.fromEntries(fields.map(k=>[k,inputs.namedItem(k).value]))
-    const terms=vals.q.toLowerCase().trim().split(/\s+/)
-    const target=$('#problem-catalog tbody'),out=document.createDocumentFragment()
+    const terms=queryTerms(vals.q)
+    const selected=['subject','origin','course','difficulty'].filter(k=>vals[k])
+    tally.clear()
     let visible=0
-    for(const row of [...rows].sort(compare[vals.sort])){
-      const r=row.dataset
-      row.hidden=(study.checked&&!completed.includes(row.id))||!terms.every(t=>r.query.includes(t))||(topic!==''&&!r.topics.split('|').includes(topic))||
-        ['subject','origin','course','collection','difficulty'].some(k=>vals[k]!==''&&r[k]!==vals[k])
-      if(!row.hidden)visible++
-      out.append(row)
+    for(const {row,r,tags} of info){
+      const inSet=!vals.collection||r.collection===vals.collection||r.phase===vals.collection||
+        (vals.collection==='cpho'&&r.phase)
+      const eligible=inSet&&(!study.checked||completed.includes(row.id))&&
+        selected.every(k=>r[k]===vals[k])&&terms.every(t=>r.query.includes(t))
+      if(eligible)for(const k of tags)tally.set(k,(tally.get(k)||0)+1)
+      const show=Boolean(eligible&&(!topic||tags.includes(topic)))
+      if(row.hidden===show)row.hidden=!show
+      if(show)visible++
     }
-    target.append(out)
+    if(vals.sort!==order){
+      const out=document.createDocumentFragment()
+      for(const row of [...rows].sort(compare[vals.sort]))out.append(row)
+      $('#problem-catalog tbody').append(out)
+      order=vals.sort
+    }
     $('#problem-count').textContent='共 '+visible+' 道题目'
     $('#problem-empty').textContent=study.checked&&!completed.length?'还没有研习记录。做完一道题后，选择“标记为已研习”，就能在这里找到它。':'没有符合这些条件的题目。请放宽筛选条件。'
     $('#problem-empty').hidden=visible!==0
@@ -135,23 +189,38 @@ if(form){
     $('#filter-summary').textContent=['subject','course','origin','collection','difficulty']
       .filter(k=>vals[k]).map(k=>(k==='difficulty'?'难度 ':'')+inputs.namedItem(k).selectedOptions[0].textContent).join(' · ')
     $('#reset-filters').disabled=!study.checked&&!topic&&fields.every(k=>k==='sort'?vals[k]==='course':!vals[k])
-    topics.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)))
+    if(picker.open)showTopics()
     const state=new URLSearchParams()
     for(const k of fields)if(vals[k]&&(k!=='sort'||vals[k]!=='course'))state.set(k,vals[k])
     if(topic)state.set('topic',topic)
     if(study.checked)state.set('studied','1')
-    history.replaceState(null,'',location.pathname+(state.size?'?'+state:'')+location.hash)
+    const search=state.size?'?'+state:''
+    if(search!==location.search)history.replaceState(null,'',location.pathname+search+location.hash)
   }
   study.addEventListener('change',filter)
   window.addEventListener('storage',e=>{if(e.key==='wbzs-studied')filter()})
   form.addEventListener('submit',e=>{e.preventDefault();filter()})
-  form.addEventListener('input',e=>{
+  form.addEventListener('input',e=>{if(e.target.type==='search')filter()})
+  form.addEventListener('change',e=>{
     if(e.target.name==='collection'&&e.target.value)inputs.namedItem('sort').value='book'
     filter()
   })
-  form.addEventListener('change',filter)
-  topics.forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.topic;filter();$('.topic-picker').open=false}))
-  $('#reset-filters').addEventListener('click',()=>{form.reset();study.checked=false;topic='';filter()})
+  picker.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-topic]')
+    if(!button)return
+    topic=button.dataset.topic
+    findTopic.value=''
+    picker.open=false
+    filter()
+    $('summary',picker).focus()
+  })
+  $('#reset-filters').addEventListener('click',()=>{
+    form.reset()
+    study.checked=false
+    topic=''
+    findTopic.value=''
+    filter()
+  })
   filter()
 }
 const kb=$('#note-filter')
@@ -222,7 +291,7 @@ function getIndex(){return indexPromise||(indexPromise=fetch(root+'assets/search
 function search(records,query){
   const full=query.toLowerCase().trim()
   if(!full)return []
-  const terms=full.split(/\s+/)
+  const terms=queryTerms(full)
   return records.map(r=>{
     const id=r.id.toLowerCase(),title=r.title.toLowerCase()
     const equivalents=(r.names||[]).map(t=>t.toLowerCase())
@@ -234,7 +303,7 @@ function search(records,query){
     return {r,score}
   }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.r.id.localeCompare(b.r.id)).map(x=>x.r)
 }
-function resultElement(r){const a=document.createElement('a');a.className='search-result';a.href=root+r.id+'/';const type=document.createElement('span');type.textContent=[r.category,r.category==='题目'?r.id:r.field].filter(Boolean).join(' · ');const h=document.createElement('h2');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.summary;a.append(type,h,p);return a;}
+function resultElement(r){const a=document.createElement('a');a.className='search-result';a.href=root+r.id+'/';const type=document.createElement('span');type.textContent=[r.category,r.category==='题目'?r.id:r.field,r.exam].filter(Boolean).join(' · ');const h=document.createElement('h2');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.summary;a.append(type,h,p);return a;}
 function message(target,text){const p=document.createElement('p');p.className='muted';p.textContent=text;target.replaceChildren(p);}
 const dialog=$('#search-dialog');const quick=$('#global-query');let quickSeq=0;
 function openSearch(){setMenu(false);dialog.showModal();quick.focus();}

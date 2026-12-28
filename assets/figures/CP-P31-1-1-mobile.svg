@@ -1,0 +1,26 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="286pt" height="154pt" viewBox="0 0 286 154" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="286" height="154" fill="white"/><metadata>Physics diagrams</metadata>
+<defs data-font="Computer Modern / AMS">
+<path id='g10-108' d='M2.57036-6.80448C2.57036-6.81445 2.57036-6.91407 2.44085-6.91407C2.21171-6.91407 1.48443-6.83437 1.2254-6.81445C1.1457-6.80448 1.03611-6.79452 1.03611-6.60523C1.03611-6.49564 1.13574-6.49564 1.28518-6.49564C1.76339-6.49564 1.77335-6.40598 1.77335-6.32628L1.74346-6.12702L.48817-1.1457C.45828-1.03611 .43836-.96638 .43836-.80697C.43836-.2391 .87671 .10959 1.34496 .10959C1.67372 .10959 1.92279-.08966 2.09215-.44832C2.27148-.8269 2.39103-1.40473 2.39103-1.42466C2.39103-1.52428 2.30137-1.52428 2.27148-1.52428C2.17186-1.52428 2.16189-1.48443 2.132-1.34496C1.96264-.69738 1.77335-.10959 1.37484-.10959C1.07597-.10959 1.07597-.42839 1.07597-.56787C1.07597-.80697 1.08593-.85679 1.13574-1.04608L2.57036-6.80448Z'/>
+<path id='g13-1' d='M4.40349-6.95392C4.33375-7.08344 4.31382-7.13325 4.14446-7.13325S3.95517-7.08344 3.88543-6.95392L.51806-.19925C.46824-.10959 .46824-.08966 .46824-.0797C.46824 0 .52802 0 .68742 0H7.60149C7.7609 0 7.82067 0 7.82067-.0797C7.82067-.08966 7.82067-.10959 7.77086-.19925L4.40349-6.95392ZM3.82565-6.13699L6.5056-.75716H1.13574L3.82565-6.13699Z'/>
+</defs>
+<g id="figure_1"><g stroke-linejoin="round" stroke-linecap="round">
+<path d="M94 47 186 47 186 139 94 139 Z" stroke="#205fc1" stroke-width="1.8" fill="#e4efff" />
+<path d="M94 47 137 12 229 12 186 47" stroke="#205fc1" stroke-width="1.8" fill="none" />
+<path d="M186 139 229 104 229 12" stroke="#205fc1" stroke-width="1.8" fill="none" />
+<path d="M94 59 174 59 174 139" stroke="#17334b" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M94 59 131.39 28.57 211.39 28.57 174 59" stroke="#17334b" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M174 139 211.39 108.57 211.39 28.57" stroke="#17334b" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M180 126 L184.48 126" stroke="#c94b37" stroke-width="1.25" fill="none" />
+<path d="M186 126 183.48 127.008 183.48 124.992Z" stroke="#c94b37" stroke-width="0.7" fill="#c94b37" />
+<path d="M180 126 L175.52 126" stroke="#c94b37" stroke-width="1.25" fill="none" />
+<path d="M174 126 176.52 124.992 176.52 127.008Z" stroke="#c94b37" stroke-width="0.7" fill="#c94b37" />
+<path d="M76 99 L76 135" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M76 139 74 134 78 134Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+<path d="M76 99 L76 63" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M76 59 78 64 74 64Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+</g></g>
+<g id="text_1"></g>
+<g id="text_2"></g>
+<g id="lettering"><g class="cm" style="fill: #c94b37" data-tex="\Delta l" data-size="14.000" transform="translate(221 133) scale(1.4052500) translate(-67.438780 -59.252800)"><defs><g id="lettering-1"><use x='61.76837' y='62.76463' xlink:href='#g13-1'/>
+<use x='70.07059' y='62.76463' xlink:href='#g10-108'/></g></defs><use xlink:href="#lettering-1" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-1" stroke="#c94b37" stroke-linejoin="round" stroke-width=".092"/></g><g class="cm" style="fill: #17334b" data-tex="l" data-size="14.000" transform="translate(61 99) scale(1.4052500) translate(-63.272720 -59.362390)"><defs><g id="lettering-2"><use x='61.76837' y='62.76463' xlink:href='#g10-108'/></g></defs><use xlink:href="#lettering-2" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-2" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g></g></svg>

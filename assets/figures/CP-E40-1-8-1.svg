@@ -1,0 +1,31 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="331pt" height="156pt" viewBox="0 0 331 156" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="331" height="156" fill="white"/><metadata>Physics diagrams</metadata>
+<defs data-font="Computer Modern / AMS">
+<path id='g10-115' d='M3.89539-3.72603C3.61644-3.71606 3.41719-3.49689 3.41719-3.27771C3.41719-3.13823 3.50685-2.98879 3.72603-2.98879S4.18431-3.15816 4.18431-3.5467C4.18431-3.99502 3.75592-4.40349 2.99875-4.40349C1.68369-4.40349 1.31507-3.3873 1.31507-2.94894C1.31507-2.17186 2.0523-2.02242 2.34122-1.96264C2.85928-1.86301 3.37733-1.75342 3.37733-1.20548C3.37733-.94645 3.14819-.10959 1.95268-.10959C1.8132-.10959 1.04608-.10959 .81694-.63761C1.19552-.5878 1.44458-.88667 1.44458-1.16563C1.44458-1.39477 1.28518-1.51432 1.07597-1.51432C.81694-1.51432 .51806-1.30511 .51806-.85679C.51806-.28892 1.08593 .10959 1.94271 .10959C3.55666 .10959 3.94521-1.09589 3.94521-1.54421C3.94521-1.90286 3.75592-2.15193 3.63636-2.27148C3.36737-2.55044 3.07846-2.60025 2.6401-2.68991C2.28144-2.76961 1.88294-2.83935 1.88294-3.28767C1.88294-3.57659 2.12204-4.18431 2.99875-4.18431C3.24782-4.18431 3.74595-4.11457 3.89539-3.72603Z'/>
+<path id='g10-79' d='M7.37235-4.34371C7.37235-5.9477 6.31631-7.02366 4.83188-7.02366C2.67995-7.02366 .48817-4.76214 .48817-2.44085C.48817-.78705 1.60399 .21918 3.03861 .21918C5.15068 .21918 7.37235-1.96264 7.37235-4.34371ZM3.09838-.03985C2.11208-.03985 1.41469-.84682 1.41469-2.16189C1.41469-2.60025 1.55417-4.05479 2.3213-5.22042C3.00872-6.25654 3.98506-6.7746 4.7721-6.7746C5.58904-6.7746 6.48568-6.21669 6.48568-4.73225C6.48568-4.01494 6.21669-2.46077 5.23039-1.23537C4.75218-.62765 3.93524-.03985 3.09838-.03985Z'/>
+<path id='g14-49' d='M2.33624-4.43537C2.33624-4.62366 2.32229-4.63064 2.12702-4.63064C1.6807-4.19128 1.04608-4.18431 .76015-4.18431V-3.93325C.92752-3.93325 1.3878-3.93325 1.77136-4.12852V-.57186C1.77136-.34172 1.77136-.25106 1.07397-.25106H.80897V0C.9345-.00697 1.79228-.0279 2.05031-.0279C2.2665-.0279 3.14521-.00697 3.29863 0V-.25106H3.03362C2.33624-.25106 2.33624-.34172 2.33624-.57186V-4.43537Z'/>
+<path id='g14-50' d='M3.52179-1.26924H3.28468C3.26376-1.11582 3.19402-.70436 3.10336-.63462C3.04757-.59278 2.51059-.59278 2.41295-.59278H1.12976C1.86202-1.24134 2.1061-1.43661 2.52453-1.76438C3.0406-2.17584 3.52179-2.60822 3.52179-3.27073C3.52179-4.11457 2.78257-4.63064 1.88991-4.63064C1.02516-4.63064 .43935-4.02391 .43935-3.38232C.43935-3.02665 .73923-2.99178 .80897-2.99178C.97634-2.99178 1.17858-3.11034 1.17858-3.36139C1.17858-3.48692 1.12976-3.73101 .76712-3.73101C.98331-4.22615 1.45753-4.37958 1.78531-4.37958C2.48269-4.37958 2.84533-3.83562 2.84533-3.27073C2.84533-2.66401 2.41295-2.18281 2.18979-1.93176L.50909-.27198C.43935-.20922 .43935-.19527 .43935 0H3.31258L3.52179-1.26924Z'/>
+</defs>
+<g id="figure_1"><g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="84.0" cy="77.0" r="63.0" stroke="#205fc1" stroke-width="1.7" fill="#e4efff"/>
+<circle cx="247.0" cy="77.0" r="63.0" stroke="#205fc1" stroke-width="1.7" fill="#e4efff"/>
+<circle cx="84.0" cy="77.0" r="12.0" stroke="#17334b" stroke-width="1.7" fill="#17334b"/>
+<circle cx="288.0" cy="77.0" r="12.0" stroke="#17334b" stroke-width="1.7" fill="#17334b"/>
+<path d="M184 77 310 77" stroke="#17334b" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M247 14 247 140" stroke="#17334b" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M121.5 77 L143 77" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M147 77 142 79 142 75Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+<path d="M121.5 77 L100 77" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M96 77 101 75 101 79Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+<path d="M305 77 L308.9 77" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M310 77 307.9 77.84 307.9 76.16Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+<path d="M305 77 L301.1 77" stroke="#17334b" stroke-width="1.25" fill="none" />
+<path d="M300 77 302.1 76.16 302.1 77.84Z" stroke="#17334b" stroke-width="0.7" fill="#17334b" />
+</g></g>
+<g id="text_1"></g>
+<g id="text_2"></g>
+<g id="text_3"></g>
+<g id="text_4"></g>
+<g id="lettering"><g class="cm" style="fill: #17334b" data-tex="s_1" data-size="14.000" transform="translate(121 61) scale(1.4052500) translate(-66.011710 -61.310085)"><defs><g id="lettering-1"><use x='61.76837' y='62.76463' xlink:href='#g10-115'/>
+<use x='66.43836' y='64.25901' xlink:href='#g14-49'/></g></defs><use xlink:href="#lettering-1" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-1" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g><g class="cm" style="fill: #17334b" data-tex="s_2" data-size="14.000" transform="translate(298 56) scale(1.4052500) translate(-66.123290 -61.310085)"><defs><g id="lettering-2"><use x='61.76837' y='62.76463' xlink:href='#g10-115'/>
+<use x='66.43836' y='64.25901' xlink:href='#g14-50'/></g></defs><use xlink:href="#lettering-2" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-2" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g><g class="cm" style="fill: #17334b" data-tex="O" data-size="14.000" transform="translate(84 106) scale(1.4052500) translate(-65.698630 -59.362390)"><defs><g id="lettering-3"><use x='61.76837' y='62.76463' xlink:href='#g10-79'/></g></defs><use xlink:href="#lettering-3" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-3" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g><g class="cm" style="fill: #17334b" data-tex="O" data-size="14.000" transform="translate(235 92) scale(1.4052500) translate(-65.698630 -59.362390)"><defs><g id="lettering-4"><use x='61.76837' y='62.76463' xlink:href='#g10-79'/></g></defs><use xlink:href="#lettering-4" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-4" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g></g></svg>

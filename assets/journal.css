@@ -1229,3 +1229,102 @@ body[data-page=index] main{overflow:clip}
   .practice-figure>summary,.practice-hint>summary{display:none}
   .practice-figure:not([open])>figure,.practice-hint:not([open])>#hint{display:block}
 }
+
+/* Annual physics papers */
+.cpho-grid{display:grid;margin:1em 0 2em}
+.cpho-year{display:grid;grid-template-columns:10rem 1fr;align-items:center;gap:.6em;padding:1em 0;border-bottom:1px solid #d7def3}
+.cpho-year h3{margin:0;font-size:1.24rem;font-variant-numeric:tabular-nums}
+.cpho-year small{color:#526187;font-size:.83rem;font-weight:500;margin-left:.35em}
+.cpho-year>div{display:flex;flex-wrap:wrap;gap:.6rem}
+.cpho-year a{padding:.55rem .85rem;border-radius:10px;background:#eef2ff;color:#19234b;text-decoration:none}
+.cpho-year a:hover,.cpho-year a:focus-visible{background:#d6e1ff;color:#143fba}
+@media(max-width:640px){.cpho-year{grid-template-columns:1fr}.cpho-year a{font-size:.9rem;padding:.45rem .7rem}}
+
+/* Tabulated experimental readings in problems and solutions */
+.observation-data,.observation-scroll{max-width:100%;margin:1em 0;min-width:0}
+.observation-data summary{cursor:pointer;font:600 .9em/1.8 var(--sans);color:var(--accent)}
+.observation-data caption{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.observation-scroll{position:relative;overflow-x:auto;border-block:1px solid var(--line)}
+.observation-scroll table{width:100%;border-collapse:collapse;font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.observation-scroll caption{text-align:left;padding:8px 0;font-weight:600}
+.observation-scroll td,.observation-scroll th{text-align:center;white-space:nowrap;padding:.4em .55em}
+.observation-scroll th{background:#e5edff;color:#213860}
+.observation-scroll tbody tr:nth-child(even){background:#f5f8ff;color:#24364b}
+.observation-scroll tbody tr:hover{background:#ffefce;color:#142940}
+@media print{
+  .observation-data summary{display:none}
+  .observation-data caption{position:static;inline-size:auto;block-size:auto;clip-path:none}
+  .observation-data:not([open])>.observation-scroll{display:block}
+  .observation-scroll table{font-size:9pt}
+}
+
+/* Competition papers and curriculum-based indexes */
+.cpho-phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 14px}
+.cpho-phases a{position:relative;display:flex;flex-direction:column;gap:5px;
+  color:#17254e;padding:19px 16px 16px;border-radius:15px;background:#ffdbd0;text-decoration:none}
+.cpho-phases a:nth-child(2){background:#b6eae6}
+.cpho-phases a:nth-child(3){background:#f6ebaf}
+.cpho-phases a:nth-child(4){background:#e2dafb}
+.cpho-phases a:nth-child(5){background:#c6ebd4}
+.cpho-phases a:hover,.cpho-phases a:focus-visible{box-shadow:inset 0 0 0 2px var(--navy)}
+.cpho-phases strong{font-size:1.12rem}
+.cpho-phases span{font-size:14px;font-weight:550}
+.cpho-phases svg{position:absolute;right:12px;top:21px;width:18px;height:18px}
+.cpho-contents,.keyword-groups details{padding:.6em 1em;background:#f3f6ff;border-radius:12px}
+.cpho-contents summary,.keyword-groups summary{font-weight:650;color:#223667}
+.cpho-contents .tag-bank,.keyword-groups .tag-bank{padding-bottom:.3em;font-size:.93rem}
+.cpho-year:target{background:#f1f6ff}
+.cpho-year{scroll-margin-top:6em}
+.comparison-groups{scroll-margin-top:var(--bar)}
+.study-group{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.6em;margin-bottom:1.5rem}
+.study-group h3{margin:.65rem 0;font-size:1.18rem}
+.paired-study{font:16px/1.65 var(--sans);border-top:1px solid var(--line)}
+.paired-study summary{display:flex;align-items:baseline;gap:15px;padding:13px 0;font-weight:600;list-style:none}
+.paired-study summary::-webkit-details-marker{display:none}
+.paired-study summary::after{content:"+";color:var(--accent);font:19px/1 var(--mono)}
+.paired-study[open] summary::after{content:"−"}
+.paired-study[open] summary,.paired-study summary:hover{color:var(--accent)}
+.paired-study summary small{margin-left:auto;white-space:nowrap;font-weight:450;color:var(--muted)}
+.paired-study p{max-width:46em;margin:0 0 .8em;padding:.35em 1em;border-left:3px solid #80cfc9;color:#294360}
+.paired-study ol{margin:0 0 18px;list-style:none;padding:0}
+.paired-study li>*{display:grid;grid-template-columns:11em minmax(0,1fr);gap:.6em;padding:8px .65em;border-radius:.5em}
+.paired-study li span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.paired-study a:hover,.paired-study a:focus-visible{background:var(--light);text-decoration:underline}
+.paired-study [aria-current]{background:#e1f6ef;font-weight:600}
+.paired-study [aria-current] span{color:#006355}
+@media(max-width:700px){
+ .study-group,.paired-study li>*{grid-template-columns:minmax(0,1fr);gap:0}
+ .paired-study li>*{padding-block:10px}
+ .study-group h3{margin:.5rem 0 .8rem}
+}
+@media print{.article .paired-study{display:none}}
+.keyword-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 24px}
+.keyword-groups small{white-space:nowrap;margin-left:.4em;font-size:.86em;color:#4b5d83;font-weight:500}
+.keyword-groups details[open]{grid-column:1/-1}
+.topic-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:8px}
+.topic-tools .lookup{max-width:24em;min-width:0;flex:1 1 12em}
+.topic-tools input{min-width:0}
+#topic-count{font-size:.93em;color:#4b5d83}
+.topic-picker .tag-bank{max-height:min(42vh,24rem);overflow:auto;overscroll-behavior:contain;gap:8px 16px}
+.topic-picker .tag-bank button{min-height:34px;padding:3px 6px;text-align:left}
+.topic-picker .tag-bank button:focus-visible{outline-offset:-2px}
+.topic-picker .tag-bank button[aria-pressed=true]{font-weight:650}
+#topic-keywords>h3{margin:24px 0 16px}
+.exam-paper .exam-question-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.5rem,1fr));gap:7px;padding:18px 0}
+.exam-paper .exam-question-nav>span{grid-column:1/-1}
+.exam-paper .exam-question-nav>a{display:block;text-align:center;border-radius:8px;background:#f0f4ff;padding:8px 0;font-size:16px}
+.exam-paper .exam-question-nav>a:is(:hover,:focus-visible){background:var(--navy);color:white;text-decoration:none}
+@media(max-width:920px){
+ .cpho-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .keyword-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .cpho-phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+ .cpho-phases a{padding:12px;gap:3px}
+ .cpho-phases a:first-child{grid-column:1/-1;flex-direction:row;gap:14px;align-items:baseline}
+ .cpho-phases strong{font-size:1rem}
+ .cpho-phases span{font-size:13px}
+ .cpho-phases svg{right:8px;top:15px;width:16px;height:16px}
+ .keyword-groups{grid-template-columns:1fr;gap:6px}
+ .topic-tools .lookup{flex-basis:100%}
+}

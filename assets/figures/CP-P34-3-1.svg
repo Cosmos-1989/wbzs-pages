@@ -1,0 +1,36 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="310pt" height="150pt" viewBox="0 0 310 150" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="310" height="150" fill="white"/><metadata>Physics diagrams</metadata>
+<defs data-font="Computer Modern / AMS">
+<path id='g10-90' d='M7.1731-6.56538C7.18306-6.60523 7.20299-6.65504 7.20299-6.71482C7.20299-6.80448 7.15318-6.80448 6.95392-6.80448H2.74969C2.51059-6.80448 2.50062-6.79452 2.44085-6.60523L1.8929-4.81196C1.87298-4.76214 1.86301-4.6924 1.86301-4.67248C1.86301-4.66252 1.86301-4.56289 1.98257-4.56289C2.07223-4.56289 2.09215-4.63263 2.11208-4.66252C2.49066-5.83811 3.00872-6.49564 4.56289-6.49564H6.1868L.61768-.26899C.61768-.25903 .57783-.11955 .57783-.08966C.57783 0 .64757 0 .8269 0H5.16065C5.39975 0 5.40971-.00996 5.46949-.19925L6.17684-2.401C6.1868-2.44085 6.21669-2.51059 6.21669-2.55044C6.21669-2.60025 6.17684-2.66002 6.08717-2.66002S5.98755-2.62017 5.91781-2.41096C5.47945-1.05604 5.00125-.33873 3.3076-.33873H1.60399L7.1731-6.56538Z'/>
+<path id='g13-43' d='M4.07472-2.29141H6.8543C6.99377-2.29141 7.18306-2.29141 7.18306-2.49066S6.99377-2.68991 6.8543-2.68991H4.07472V-5.47945C4.07472-5.61893 4.07472-5.80822 3.87547-5.80822S3.67621-5.61893 3.67621-5.47945V-2.68991H.88667C.7472-2.68991 .55791-2.68991 .55791-2.49066S.7472-2.29141 .88667-2.29141H3.67621V.49813C3.67621 .63761 3.67621 .8269 3.87547 .8269S4.07472 .63761 4.07472 .49813V-2.29141Z'/>
+<path id='g13-49' d='M2.92902-6.37609C2.92902-6.61519 2.92902-6.63512 2.69988-6.63512C2.08219-5.99751 1.20548-5.99751 .88667-5.99751V-5.68867C1.08593-5.68867 1.67372-5.68867 2.19178-5.9477V-.78705C2.19178-.42839 2.16189-.30884 1.26526-.30884H.94645V0C1.29514-.02989 2.16189-.02989 2.5604-.02989S3.82565-.02989 4.17435 0V-.30884H3.85554C2.9589-.30884 2.92902-.41843 2.92902-.78705V-6.37609Z'/>
+</defs>
+<g id="figure_1"><g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="79.0" cy="70.0" r="51.0" stroke="#17334b" stroke-width="1.7" fill="none"/>
+<circle cx="228.0" cy="70.0" r="51.0" stroke="#17334b" stroke-width="1.7" fill="none"/>
+<circle cx="56.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="79.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="102.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="56.0" cy="79.0" r="6.0" fill="#c94b37"/>
+<circle cx="79.0" cy="79.0" r="6.0" fill="#c94b37"/>
+<circle cx="102.0" cy="79.0" r="6.0" fill="#205fc1"/>
+<circle cx="67.0" cy="102.0" r="6.0" fill="#205fc1"/>
+<circle cx="91.0" cy="102.0" r="6.0" fill="#205fc1"/>
+<circle cx="67.0" cy="31.0" r="6.0" fill="#205fc1"/>
+<circle cx="91.0" cy="31.0" r="6.0" fill="#205fc1"/>
+<circle cx="205.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="228.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="251.0" cy="53.0" r="6.0" fill="#c94b37"/>
+<circle cx="205.0" cy="79.0" r="6.0" fill="#c94b37"/>
+<circle cx="228.0" cy="79.0" r="6.0" fill="#c94b37"/>
+<circle cx="251.0" cy="79.0" r="6.0" fill="#c94b37"/>
+<circle cx="216.0" cy="102.0" r="6.0" fill="#205fc1"/>
+<circle cx="240.0" cy="102.0" r="6.0" fill="#205fc1"/>
+<circle cx="216.0" cy="31.0" r="6.0" fill="#205fc1"/>
+<circle cx="240.0" cy="31.0" r="6.0" fill="#205fc1"/>
+</g></g>
+<g id="text_1"></g>
+<g id="text_2"></g>
+<g id="lettering"><g class="cm" style="fill: #17334b" data-tex="Z" data-size="14.000" transform="translate(79 136) scale(1.4052500) translate(-65.658780 -59.362390)"><defs><g id="lettering-1"><use x='61.76837' y='62.76463' xlink:href='#g10-90'/></g></defs><use xlink:href="#lettering-1" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-1" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g><g class="cm" style="fill: #17334b" data-tex="Z+1" data-size="14.000" transform="translate(228 136) scale(1.4052500) translate(-73.989445 -59.775840)"><defs><g id="lettering-2"><use x='61.76837' y='62.76463' xlink:href='#g10-90'/>
+<use x='71.49573' y='62.76463' xlink:href='#g13-43'/>
+<use x='81.45834' y='62.76463' xlink:href='#g13-49'/></g></defs><use xlink:href="#lettering-2" stroke="white" stroke-linejoin="round" stroke-width=".91" stroke-opacity=".93"/><use xlink:href="#lettering-2" stroke="#17334b" stroke-linejoin="round" stroke-width=".092"/></g></g></svg>
