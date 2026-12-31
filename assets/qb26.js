@@ -52,19 +52,58 @@
     window.addEventListener('storage', filter)
     window.addEventListener('pageshow', filter)
   }
-  const details = document.querySelector('#solution')
-  if (details) {
+
+  // Put unusually wide, indivisible inline expressions on their own scrollable line.
+  const lecture = document.querySelector('.bj .qb-text')
+  if (lecture) {
+    const spans = [...document.querySelectorAll('.bj .qb-text .katex:not(.katex-display *)')]
+    let scheduled = false
+    function fit() {
+      if (scheduled) return
+      scheduled = true
+      requestAnimationFrame(() => {
+        scheduled = false
+        for (const el of spans) {
+          const parent = el.parentElement
+          if (parent.classList.contains('bj-scroll')) parent.replaceWith(el)
+        }
+        const wide = spans.filter(el => {
+          const area = el.closest('p, figcaption, .qb-sub > span, h3')
+          if (!area || !area.clientWidth) return false
+          return [...el.querySelectorAll('.katex-html > .base')].some(b => b.offsetWidth > area.clientWidth - 2)
+        })
+        for (const el of wide) {
+          const wrap = document.createElement('span')
+          wrap.className = 'bj-scroll'
+          wrap.tabIndex = 0
+          el.replaceWith(wrap)
+          wrap.append(el)
+        }
+      })
+    }
+    document.fonts.ready.then(fit)
+    document.addEventListener('toggle', fit, true)
+    window.addEventListener('resize', fit)
+  }
+  const solutions = [...document.querySelectorAll('details.qb-solve')]
+  if (solutions.length) {
     function reveal() {
       const el = document.getElementById(location.hash.slice(1))
-      if (el && details.contains(el)) {
-        details.open = true
+      const parent = el?.closest('details.qb-solve')
+      if (parent) {
+        parent.open = true
         el.scrollIntoView()
       }
     }
     reveal()
     window.addEventListener('hashchange', reveal)
-    let open
-    window.addEventListener('beforeprint', () => { open = details.open; details.open = true })
-    window.addEventListener('afterprint', () => { details.open = open })
+    let states
+    window.addEventListener('beforeprint', () => {
+      states = solutions.map(el => el.open)
+      for (const el of solutions) el.open = true
+    })
+    window.addEventListener('afterprint', () => {
+      if (states) solutions.forEach((el,i) => el.open = states[i])
+    })
   }
 })()

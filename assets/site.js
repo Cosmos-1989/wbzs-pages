@@ -26,7 +26,8 @@ $('.search-trigger kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform
 $('.mobile-toc nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) event.currentTarget.closest('details').open = false;
 });
-const studyKey=document.querySelector('.qb')?'wbzs-qb26-studied':'wbzs-studied';
+const studyIndex=$('.study-log')?.getAttribute('href')?.split('/')[1];
+const studyKey=({'qb26-index':'wbzs-qb26-studied','bjqb1-index':'wbzs-bjqb1-studied'})[studyIndex]||'wbzs-studied';
 let completed=[];
 try {const data=JSON.parse(localStorage.getItem(studyKey)||'[]');if(Array.isArray(data))completed=data.filter(x=>typeof x==='string');} catch {}
 function refreshStudy(){

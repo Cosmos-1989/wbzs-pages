@@ -205,3 +205,91 @@
 .qb-originals th{background:var(--light);padding:8px}
 .qb-originals td:nth-child(5){text-align:left}
 .qb-originals a:hover{text-decoration:underline}
+
+/* The course shelf and 北京清北班. The HTML tree preserves branching on narrow screens. */
+.qb-hero p a:hover{color:#fff3aa}
+.bj-courses,.bj-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.bj-courses{margin-top:27px}
+.bj-course{display:block;border-radius:23px;overflow:hidden;color:var(--navy);background:#d4f4ed}
+.bj-course:nth-child(2){background:#e5eaff}
+.bj-course>div{background:var(--blue);position:relative;isolation:isolate;text-align:center;padding:26px}
+.bj-course>div:before{content:"";position:absolute;inset:0;background:var(--tiles) center/520px;opacity:.13;z-index:-1}
+.bj-course svg{height:clamp(135px,15vw,205px)}
+.bj-course section{padding:24px 7% 28px}
+.bj-course h2{font:900 clamp(26px,3vw,38px)/1.3 var(--display);margin-bottom:12px}
+.bj-course p{font-weight:650;margin-bottom:5px}
+.bj-course b{display:block;width:max-content;margin-top:22px;font-size:16px;border:2px solid var(--navy);border-radius:13px;background:white;padding:9px 18px;box-shadow:0 4px var(--navy)}
+.bj-course:hover b{background:var(--navy);color:white}
+.bj-link,.bj-notes a:hover,.bj-tree .bj-node:hover{color:var(--accent)}
+.bj-link{font-weight:650}
+.bj-cards h3{font-size:clamp(18px,1.84vw,24px)}
+.bj-notes{gap:0 32px}
+.bj-notes a{padding:14px 4px;border-bottom:1px solid var(--line);font-weight:630}
+.bj .qb-hero h1{margin-bottom:22px}
+.bj .qb-side p,.bj .qb-ref{overflow-wrap:anywhere}
+.bj-science,.bj-analysis,.bj-extension,.bj-compare{margin:24px 0 16px}
+.bj .bj-analysis,.bj .bj-science{padding:16px 22px 16px 20px;background:#f1f6ff;border-left:3px solid #83aaff}
+.bj .bj-science{background:#effaf6;border-color:#37aa8e}
+.bj-analysis h3,.bj-science h3,.bj-given{color:var(--accent);font-size:18px}
+.bj-science h3,.bj-diagram strong,.bj .qb-diagram strong{color:#00685e}
+.bj .bj-science p,.bj .bj-analysis p{margin:8px 0 0}
+.bj-given{margin:22px 0 7px}
+.bj .bj-given+p{margin-top:0}
+.bj .qb-step{line-height:1.72}
+.bj .qb-solve>summary{font-family:var(--sans);line-height:1.55}
+.bj-extension,.bj-compare{padding-top:23px;border-top:2px solid var(--line)}
+.bj-extension h2{color:#8b471a;background:#fff0d7;padding:5px 12px;display:inline-block;border-radius:9px;font-size:17px}
+.bj-extension summary{background:#fff5e5;color:#814412}
+.bj .qb-diagram img{max-height:425px}
+.bj .qb-diagram figcaption{padding:6px 0}
+.bj-tree{margin:28px auto 36px}
+.bj-tree ul{list-style:none;margin:0;padding:0;text-align:center}
+.bj-tree li{position:relative;min-width:0;flex:1}
+.bj-tree li>ul{display:flex;justify-content:center;position:relative;padding-top:20px}
+.bj-tree li>ul:before,.bj-tree ul li>p:before{content:"";display:block;position:absolute;border-left:2px solid #91a0cb;height:21px;top:0;left:50%}
+.bj-tree ul ul>li{padding:0 7px}
+.bj-tree li>p{font-size:15px;line-height:1.55;color:#44537a;max-width:24em;margin:auto;position:relative;padding:26px 0 22px}
+.bj-tree li>p:after{content:"↓";position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:18px;line-height:22px;color:#5470ad}
+.bj-tree ul ul>li:before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px solid #91a0cb}
+.bj-tree ul ul>li:first-child:before{left:50%}
+.bj-tree ul ul>li:last-child:before{right:50%}
+.bj-tree .bj-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:15px;border-radius:15px;background:#eaf0ff;max-width:20em;margin:auto}
+.bj-node small{font-family:var(--sans);color:#304992;font-weight:660}
+.bj-tree>ul>li>.bj-node{background:#b6eee7}
+.bj-tree .bj-node:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.bj .qb-text .katex,.bj .qb-text figcaption{word-break:normal}
+.bj .qb-text .katex .base{white-space:nowrap}
+.bj .qb-text .katex .eq-compact{display:none}
+.bj .qb-text .bj-scroll{display:block;position:relative;max-width:100%;overflow-x:auto;padding:7px 0;vertical-align:middle}
+.bj .qb-text .bj-scroll>.katex{display:block;width:max-content;min-width:100%;text-align:center}
+@media(max-width:920px){
+ .bj-cards h3{min-height:2.5em}
+ .bj .qb-side{padding-bottom:2px}
+}
+@media(max-width:760px){
+ .bj-courses,.bj-notes{grid-template-columns:1fr}
+ .bj-course>div{padding:18px}
+ .bj-course section{padding:19px 6% 21px}
+ .bj-cards h3{font-size:20px;min-height:0}
+ .bj-cards svg{max-height:40px;top:12px;width:20%}
+ .bj-cards a:last-child h3{max-width:78%}
+ .bj .qb-hero h1{margin-bottom:15px}
+ .bj .qb-title>div{font-size:14px}
+ .bj .qb-bar h2{font-size:24px}
+ .bj .bj-analysis,.bj .bj-science{padding:12px 14px}
+ .bj .qb-text .qb-sub{gap:2px}
+ .bj .qb-sub>b{font-size:15px}
+ .bj .qb-text .katex{font-size:1.03em}
+ .bj .qb-text p,.bj .qb-sub span,.bj .qb-diagram figcaption{min-width:0;overflow-wrap:anywhere}
+ .bj-tree li>p{font-size:14px}
+ .bj-tree ul ul>li{padding-inline:4px}
+ .bj-tree .bj-node{padding:11px 6px;font-size:15px}
+ .bj-tree .bj-node small{font-size:13px}
+ .bj-tree li>ul{padding-top:16px}
+ .bj-tree li>ul:before{height:17px}
+}
+
+@media(max-width:600px){
+ .bj .qb-ask>span>.katex{display:inline-block;max-width:100%;vertical-align:baseline}
+ .bj .qb-ask>span{text-wrap:pretty;padding-right:6px}
+}
