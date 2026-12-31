@@ -26,8 +26,9 @@ $('.search-trigger kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform
 $('.mobile-toc nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) event.currentTarget.closest('details').open = false;
 });
+const studyKey=document.querySelector('.qb')?'wbzs-qb26-studied':'wbzs-studied';
 let completed=[];
-try {const data=JSON.parse(localStorage.getItem('wbzs-studied')||'[]');if(Array.isArray(data))completed=data.filter(x=>typeof x==='string');} catch {}
+try {const data=JSON.parse(localStorage.getItem(studyKey)||'[]');if(Array.isArray(data))completed=data.filter(x=>typeof x==='string');} catch {}
 function refreshStudy(){
   refreshDaily();
   const log=$('.study-log');
@@ -37,12 +38,19 @@ function refreshStudy(){
   $$('.study-toggle').forEach(b=>{const done=completed.includes(b.dataset.problem);b.setAttribute('aria-pressed',String(done));b.innerHTML=done?'✓ 已研习 · 点击撤销':'✓ 标记为已研习';});
 }
 refreshStudy();
-$$('.study-toggle').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.problem;const next=completed.includes(id)?completed.filter(x=>x!==id):[...completed,id];try{localStorage.setItem('wbzs-studied',JSON.stringify(next));completed=next;refreshStudy();}catch{$('.study-actions p').textContent='浏览器存储不可用，未能保存。';}}));
-window.addEventListener('storage',e=>{if(e.key==='wbzs-studied'){try{const data=JSON.parse(e.newValue||'[]');completed=Array.isArray(data)?data.filter(x=>typeof x==='string'):[];refreshStudy();}catch{}}});
+$$('.study-toggle').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.problem;const next=completed.includes(id)?completed.filter(x=>x!==id):[...completed,id];try{localStorage.setItem(studyKey,JSON.stringify(next));completed=next;refreshStudy();}catch{$('.study-actions p').textContent='浏览器存储不可用，未能保存。';}}));
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  try{
+    const data=JSON.parse(localStorage.getItem(studyKey)||'[]');
+    if(Array.isArray(data)){completed=data;refreshStudy();}
+  }catch{}
+});
+window.addEventListener('storage',e=>{if(e.key===studyKey){try{const data=JSON.parse(e.newValue||'[]');completed=Array.isArray(data)?data.filter(x=>typeof x==='string'):[];refreshStudy();}catch{}}});
 // The browser determines the Beijing calendar day. Do not stamp builds with a date.
 window.addEventListener('pageshow',event=>{
   if(event.persisted) {
-    try{const list=JSON.parse(localStorage.getItem('wbzs-studied')||'[]'); if(Array.isArray(list))completed=list;}catch{}
+    try{const list=JSON.parse(localStorage.getItem(studyKey)||'[]'); if(Array.isArray(list))completed=list;}catch{}
     refreshStudy();
     $('#study-filter:checked')?.dispatchEvent(new Event('change'));
   }
@@ -198,7 +206,7 @@ if(form){
     if(search!==location.search)history.replaceState(null,'',location.pathname+search+location.hash)
   }
   study.addEventListener('change',filter)
-  window.addEventListener('storage',e=>{if(e.key==='wbzs-studied')filter()})
+  window.addEventListener('storage',e=>{if(e.key===studyKey)filter()})
   form.addEventListener('submit',e=>{e.preventDefault();filter()})
   form.addEventListener('input',e=>{if(e.target.type==='search')filter()})
   form.addEventListener('change',e=>{
